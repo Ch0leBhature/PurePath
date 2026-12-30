@@ -28,7 +28,7 @@ const getLocData = async (
 ) => {
   const profile = ALLOWED_PROFILES.includes(mode) ? mode : "driving-car";
 
-  const ORS_API_URL = `https://api.openrouteservice.org/v2/directions/${profile}/geojson`;
+  const ORS_API_URL = `https://api.heigit.org/openrouteservice/v2/directions/${profile}/geojson`;
   const attempts = [];
 
   const preferredRequest = {
