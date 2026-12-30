@@ -12,8 +12,8 @@ const connectDB = async() => {
     // console.log(`\n MongoDB connected !! DB HOST : ${connectionInstance.connection.host}`)
     
   }catch(err){
-    // console.log("Eroor connecting to the Database ",err)
-    
+    console.log("Error connecting to the Database ",err)
+    throw err;
   }
 }
 
