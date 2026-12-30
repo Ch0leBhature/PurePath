@@ -2,21 +2,23 @@ import axios from "axios";
 
 
 
-export const getSuggestions = async(query) =>{
-  try{
+export const getSuggestions = async (query) => {
+  try {
     const res = await axios.get(
-      `https://api.openrouteservice.org/geocode/autocomplete`,
+      "https://nominatim.openstreetmap.org/search",
       {
-        params:{
-          api_key: import.meta.env.VITE_ORS_API_KEY,
-          text:query,
-        }
-      }
-    )
-    return res.data.features;
-
-  }catch(err){
-    // console.log(err);
+        params: {
+          q: query,
+          format: "json",
+          limit: 5,
+        },
+      },
+    );
+    return (Array.isArray(res.data) ? res.data : []).map((item) => ({
+      properties: { label: item.display_name },
+      geometry: { coordinates: [parseFloat(item.lon), parseFloat(item.lat)] },
+    }));
+  } catch (err) {
     return [];
   }
-}
+};
